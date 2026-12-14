@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Визитка — Тимерханов Аскар Радикович</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #0d0d0d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .stage {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2vmin;
+  }
+
+  /* ── Визитка ───────────────────────────── */
+  .card {
+    aspect-ratio: 90 / 50;
+    width: min(100%, calc(100vh * 90 / 50));
+    max-height: 100%;
+    background: #ffffff;
+    border-radius: 1.2vmin;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2vmin 6vmin rgba(0,0,0,0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;          /* центрируем всё содержимое */
+    text-align: center;
+    padding: 6% 7%;
+    background-image:
+      linear-gradient(135deg, rgba(0,0,0,0.025) 0%, rgba(0,0,0,0) 60%);
+  }
+
+  /* Шахматная полоса сверху */
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2.5%;
+    background: repeating-linear-gradient(
+      90deg,
+      #1a1a1a 0 1.2%,
+      #ffffff 1.2% 2.4%
+    );
+  }
+
+  /* Тонкая рамка */
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 2.2% 3%;
+    border: 0.18vmin solid rgba(0,0,0,0.12);
+    border-radius: 0.6vmin;
+    pointer-events: none;
+  }
+
+  /* Фоновые фигуры */
+  .watermark {
+    position: absolute;
+    left: -9%;
+    top: -12%;
+    font-size: 68vmin;
+    color: rgba(0,0,0,0.045);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .pieces {
+    position: absolute;
+    right: 4%;
+    bottom: 4%;
+    font-size: 44vmin;
+    color: rgba(0,0,0,0.06);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ── Текст ─────────────────────────────── */
+  .name {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 2.5%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .name .surname {
+    display: block;
+    font-size: 6.2vmin;
+    letter-spacing: 0.08em;
+  }
+
+  .name .first {
+    display: block;
+    font-size: 4.4vmin;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    color: #444;
+    margin-top: 1.2%;
+  }
+
+  /* ── Слово «ВИЗИТКА» по центру ─────────── */
+  .visitka {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5vmin;
+    margin: 3% 0;
+    width: 100%;
+  }
+
+  .visitka::before,
+  .visitka::after {
+    content: "";
+    flex: 1;
+    height: 0.25vmin;
+    min-height: 1px;
+    background: linear-gradient(90deg, transparent, #1a1a1a 50%, transparent);
+  }
+
+  .visitka span {
+    font-size: 2.6vmin;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    font-weight: 600;
+    padding-left: 0.45em; /* компенсация letter-spacing */
+    white-space: nowrap;
+  }
+
+  .role {
+    font-size: 3.4vmin;
+    font-style: italic;
+    color: #2a2a2a;
+    letter-spacing: 0.03em;
+    line-height: 1.35;
+    position: relative;
+    z-index: 1;
+  }
+
+  .role strong {
+    font-style: normal;
+    font-weight: 600;
+    color: #000;
+  }
+
+  /* ── Печать 90×50 мм ───────────────────── */
+  @media print {
+    html, body {
+      width: 90mm;
+      height: 50mm;
+      overflow: hidden;
+      background: #fff;
+    }
+    .stage { padding: 0; width: 90mm; height: 50mm; }
+    .card {
+      width: 90mm;
+      height: 50mm;
+      aspect-ratio: auto;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 3mm 4mm;
+    }
+    .name .surname { font-size: 5.5mm; }
+    .name .first   { font-size: 3.8mm; }
+    .visitka span  { font-size: 2.3mm; }
+    .role          { font-size: 3mm; }
+    .watermark     { font-size: 60mm; }
+    .pieces        { font-size: 38mm; }
+    @page { size: 90mm 50mm; margin: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="card">
+      <span class="watermark">♔</span>
+      <span class="pieces">♘</span>
+
+      <div class="name">
+        <span class="surname">Тимерханов</span>
+        <span class="first">Аскар Радикович</span>
+      </div>
+
+      <div class="visitka"><span>Визитка</span></div>
+
+      <div class="role">
+        <strong>Член судейской комиссии</strong><br>
+        по шахматам
+      </div>
+    </div>
+  </div>
+</body>
+</html>
