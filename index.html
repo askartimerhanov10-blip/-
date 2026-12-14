@@ -43,9 +43,9 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;          /* центрируем всё содержимое */
+    align-items: center;
     text-align: center;
-    padding: 6% 7%;
+    padding: 5% 7%;
     background-image:
       linear-gradient(135deg, rgba(0,0,0,0.025) 0%, rgba(0,0,0,0) 60%);
   }
@@ -103,24 +103,24 @@
     color: #1a1a1a;
     text-transform: uppercase;
     line-height: 1.1;
-    margin-bottom: 2.5%;
+    margin-bottom: 2.2%;
     position: relative;
     z-index: 1;
   }
 
   .name .surname {
     display: block;
-    font-size: 6.2vmin;
+    font-size: 5.8vmin;
     letter-spacing: 0.08em;
   }
 
   .name .first {
     display: block;
-    font-size: 4.4vmin;
+    font-size: 4.1vmin;
     font-weight: 400;
     letter-spacing: 0.18em;
     color: #444;
-    margin-top: 1.2%;
+    margin-top: 1.1%;
   }
 
   /* ── Слово «ВИЗИТКА» по центру ─────────── */
@@ -131,7 +131,7 @@
     align-items: center;
     justify-content: center;
     gap: 2.5vmin;
-    margin: 3% 0;
+    margin: 2.2% 0;
     width: 100%;
   }
 
@@ -145,21 +145,21 @@
   }
 
   .visitka span {
-    font-size: 2.6vmin;
+    font-size: 2.4vmin;
     letter-spacing: 0.45em;
     text-transform: uppercase;
     color: #1a1a1a;
     font-weight: 600;
-    padding-left: 0.45em; /* компенсация letter-spacing */
+    padding-left: 0.45em;
     white-space: nowrap;
   }
 
   .role {
-    font-size: 3.4vmin;
+    font-size: 3.1vmin;
     font-style: italic;
     color: #2a2a2a;
     letter-spacing: 0.03em;
-    line-height: 1.35;
+    line-height: 1.3;
     position: relative;
     z-index: 1;
   }
@@ -168,6 +168,130 @@
     font-style: normal;
     font-weight: 600;
     color: #000;
+  }
+
+  /* ── Приглашение к судейству ───────────── */
+  .invite {
+    position: relative;
+    z-index: 1;
+    margin-top: 3%;
+    padding: 1.6% 4%;
+    border-top: 0.2vmin solid rgba(0,0,0,0.15);
+    border-bottom: 0.2vmin solid rgba(0,0,0,0.15);
+    font-size: 2.5vmin;
+    font-style: italic;
+    color: #1a1a1a;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    max-width: 82%;
+  }
+
+  .invite .chess-icon {
+    font-style: normal;
+    font-size: 2.8vmin;
+    margin: 0 0.4em;
+    color: #1a1a1a;
+  }
+
+  .invite strong {
+    font-style: normal;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 2.3vmin;
+  }
+
+  /* ── Строка «чтобы связаться» по центру ── */
+  .connect-hint {
+    position: relative;
+    z-index: 1;
+    margin-top: 2%;
+    font-size: 2.1vmin;
+    font-style: italic;
+    color: #444;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8vmin;
+  }
+
+  .connect-hint .arrow {
+    font-style: normal;
+    font-size: 2.4vmin;
+    color: #1a1a1a;
+  }
+
+  .connect-hint strong {
+    font-style: normal;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  /* ── Контакты в правом нижнем углу ─────── */
+  .contacts {
+    position: absolute;
+    right: 5%;
+    bottom: 5.5%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1vmin;
+    align-items: flex-end;
+    text-align: right;
+    font-style: normal;
+  }
+
+  .contact {
+    display: flex;
+    align-items: center;
+    gap: 0.9vmin;
+    font-size: 1.9vmin;
+    color: #1a1a1a;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .contact .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.2vmin;
+    height: 3.2vmin;
+    border-radius: 50%;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .contact .icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .contact.wa .icon { background: #25D366; }
+  .contact.vk .icon { background: #0077FF; }
+  .contact.tg .icon { background: #229ED9; }
+
+  /* Внутренние отступы для аккуратной посадки логотипа */
+  .contact.wa .icon svg { padding: 16%; }
+  .contact.vk .icon svg { padding: 12%; }
+  .contact.tg .icon svg { padding: 14%; }
+
+  .contact .label {
+    font-size: 1.5vmin;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-right: 0.4vmin;
+  }
+
+  .contact .value {
+    font-weight: 600;
+    color: #1a1a1a;
   }
 
   /* ── Печать 90×50 мм ───────────────────── */
@@ -185,14 +309,22 @@
       aspect-ratio: auto;
       border-radius: 0;
       box-shadow: none;
-      padding: 3mm 4mm;
+      padding: 2.5mm 4mm;
     }
-    .name .surname { font-size: 5.5mm; }
-    .name .first   { font-size: 3.8mm; }
-    .visitka span  { font-size: 2.3mm; }
-    .role          { font-size: 3mm; }
-    .watermark     { font-size: 60mm; }
-    .pieces        { font-size: 38mm; }
+    .name .surname   { font-size: 5.2mm; }
+    .name .first     { font-size: 3.6mm; }
+    .visitka span    { font-size: 2.1mm; }
+    .role            { font-size: 2.8mm; }
+    .invite          { font-size: 2.3mm; }
+    .invite strong   { font-size: 2.1mm; }
+    .invite .chess-icon { font-size: 2.5mm; }
+    .connect-hint    { font-size: 1.9mm; }
+    .connect-hint .arrow { font-size: 2.1mm; }
+    .contact         { font-size: 1.9mm; }
+    .contact .icon   { width: 2.8mm; height: 2.8mm; }
+    .contact .label  { font-size: 1.5mm; }
+    .watermark       { font-size: 60mm; }
+    .pieces          { font-size: 38mm; }
     @page { size: 90mm 50mm; margin: 0; }
   }
 </style>
@@ -214,6 +346,58 @@
         <strong>Член судейской комиссии</strong><br>
         по шахматам
       </div>
+
+      <div class="invite">
+        <span class="chess-icon">♟</span>
+        <strong>Приглашаю к сотрудничеству</strong>
+        <span class="chess-icon">♟</span><br>
+        Обращайтесь по вопросам судейства шахматных турниров
+      </div>
+
+      <div class="connect-hint">
+        <span>Чтобы со мной связаться</span>
+        <span class="arrow">→</span>
+        <strong>контакты справа</strong>
+      </div>
+
+      <!-- Контакты -->
+      <div class="contacts">
+
+        <!-- WhatsApp -->
+        <a class="contact wa" href="https://wa.me/79177857881" target="_blank" rel="noopener">
+          <span class="label">WhatsApp</span>
+          <span class="value">+7 917 785 78 81</span>
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.54 0-3.05-.41-4.36-1.19l-.31-.18-3.12.82.83-3.04-.2-.32a8.19 8.19 0 0 1-1.26-4.33c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.25 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/>
+            </svg>
+          </span>
+        </a>
+
+        <!-- VK -->
+        <a class="contact vk" href="https://vk.com/" target="_blank" rel="noopener">
+          <span class="label">VK</span>
+          <span class="value">Axe Axe</span>
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13.16 17.03c-5.32 0-8.36-3.65-8.49-9.72h2.67c.09 4.46 2.05 6.35 3.61 6.74V7.31h2.51v3.85c1.54-.17 3.16-1.93 3.7-3.85h2.51c-.42 2.38-2.17 4.14-3.42 4.86 1.25.59 3.24 2.13 4 4.86h-2.77c-.59-1.85-2.07-3.28-4.04-3.48v3.48h-.28z"/>
+            </svg>
+          </span>
+        </a>
+
+        <!-- Telegram -->
+        <a class="contact tg" href="https://t.me/derevanbIi" target="_blank" rel="noopener">
+          <span class="label">Telegram</span>
+          <span class="value">@derevanbIi</span>
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21.94 4.3 18.6 20.1c-.25 1.1-.9 1.37-1.82.85l-5.03-3.71-2.43 2.34c-.27.27-.5.5-1.02.5l.36-5.14L17.9 6.2c.4-.36-.09-.56-.63-.2L6.6 13.1l-4.96-1.55c-1.08-.34-1.1-1.08.22-1.6L20.5 2.7c.9-.34 1.68.2 1.44 1.6z"/>
+            </svg>
+          </span>
+        </a>
+
+      </div>
+
     </div>
   </div>
 </body>
